@@ -2,12 +2,33 @@ import QtQuick
 import Quickshell
 import qs.Ui
 import qs.Commons
+import "ServiceRegistry.js" as ServiceRegistry
 
 BarWidget {
   id: root
   moduleName: "pbd.bettermedia"
 
-  readonly property var mediaService: bar?.shell?.firstPartyServiceFor("pbd.bettermedia")
+  // Looked up directly from the plugin's own keepLoaded Service.qml instance
+  // rather than through `bar.shell.firstPartyServiceFor(...)`. That facade is
+  // only service-capable when the trusted built-in bar hosts the widget;
+  // third-party/replacement bars only grant a widget-control facade, so the
+  // old lookup silently returned null (and the widget never appeared) on any
+  // bar other than the built-in one.
+  property int serviceRefreshTick: 0
+  readonly property var mediaService: {
+    serviceRefreshTick;
+    return ServiceRegistry.get();
+  }
+
+  // Service.qml (keepLoaded) is expected to already be running by the time a
+  // bar widget is created, but poll briefly just in case of load ordering so
+  // the widget self-heals instead of staying blank forever.
+  Timer {
+    interval: 50
+    running: !root.mediaService
+    repeat: true
+    onTriggered: root.serviceRefreshTick++
+  }
   readonly property var activePlayer: mediaService ? mediaService.activePlayer : null
   readonly property var sourcePlayers: mediaService ? mediaService.sourcePlayers : []
 

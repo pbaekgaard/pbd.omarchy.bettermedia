@@ -4,6 +4,7 @@ import Quickshell.Io
 import Quickshell.Services.Mpris
 import Quickshell.Services.Pipewire
 import "MediaModel.js" as MediaModel
+import "ServiceRegistry.js" as ServiceRegistry
 
 Item {
   id: root
@@ -570,7 +571,14 @@ Item {
   // syncPlayingOrder only depends on the set of players and each player's
   // isPlaying state: onPlayersChanged covers players appearing/disappearing,
   // and the Instantiator wires isPlayingChanged for each live player.
-  Component.onCompleted: root.syncPlayingOrder() && root.syncCliampPoll()
+  Component.onCompleted: {
+    ServiceRegistry.set(root);
+    root.syncPlayingOrder() && root.syncCliampPoll();
+  }
+  Component.onDestruction: {
+    if (ServiceRegistry.get() === root)
+      ServiceRegistry.set(null);
+  }
   onPlayersChanged: root.syncPlayingOrder() && root.syncCliampPoll()
 
   Instantiator {
@@ -624,7 +632,7 @@ Item {
   }
 
   IpcHandler {
-    target: "media"
+    target: "bettermedia"
 
     function status(): string {
       return root.statusJson();

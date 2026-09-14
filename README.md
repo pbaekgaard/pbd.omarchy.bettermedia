@@ -14,7 +14,7 @@ From the built-in `omarchy.media`:
 - Popup card with album art, title, artist, album and transport controls
 - Multi-source list with switching
 - MPRIS tracking across players
-- IPC `media` target for scripts and hotkeys
+- IPC `bettermedia` target for scripts and hotkeys
 
 New in this clone:
 
@@ -33,10 +33,10 @@ New in this clone:
 
 ## Install
 
-This is a personal clone of the built-in `omarchy.media`; on this machine it lives in the shell plugin monorepo and is installed under the id `bibek.media`. To install from the standalone repo on a fresh system:
+This is a personal clone of the built-in `omarchy.media`, installed under the id `pbd.bettermedia`. To install from the standalone repo on a fresh system:
 
 ```bash
-omarchy plugin add https://github.com/BibekBhusal0/omarchy-better-media.git --enable
+omarchy plugin add https://github.com/pbaekgaard/pbd.omarchy.bettermedia.git --enable
 ```
 
 ## Usage
@@ -62,12 +62,12 @@ The popup shows:
 ### IPC
 
 ```bash
-omarchy-shell media status
-omarchy-shell media playPause
-omarchy-shell media next
-omarchy-shell media previous
-omarchy-shell media sourceNext
-omarchy-shell media sourcePrevious
+omarchy-shell bettermedia status
+omarchy-shell bettermedia playPause
+omarchy-shell bettermedia next
+omarchy-shell bettermedia previous
+omarchy-shell bettermedia sourceNext
+omarchy-shell bettermedia sourcePrevious
 ```
 
 ## cliamp headless
@@ -85,7 +85,7 @@ The daemon and the widget share one source: while a cliamp MPRIS player is prese
 ## Uninstall
 
 ```bash
-omarchy plugin remove bibek.media
+omarchy plugin remove pbd.bettermedia
 ```
 
 ## Credits
@@ -93,16 +93,3 @@ omarchy plugin remove bibek.media
 Bar widget and service adapted from the built-in `omarchy.media` by the Omarchy team.
 
 This plugin is licensed under the [MIT License](LICENSE).
-
-## Others
-
-Here are my other Omarchy plugins:
-
-- [Focusd](https://github.com/BibekBhusal0/omarchy-focusd) - pomodoro timer with streak, history and daily goal
-- [Better Lock](https://github.com/BibekBhusal0/omarchy-better-lock) - lock screen with date/time, media and power controls
-- [Better Menu](https://github.com/BibekBhusal0/omarchy-better-menu) - fuzzy menu with app grid, calculator and web search
-- [Obsidian Search](https://github.com/BibekBhusal0/omarchy-obsidian-search) - fuzzy-search your Obsidian vault
-- [Readest](https://github.com/BibekBhusal0/omarchy-readest) - fuzzy-search your Readest library
-- [Youtube Video Downloader](https://github.com/BibekBhusal0/omarchy-ytdl) - video downloads with progress and history
-
-Please give a star if you find them useful!

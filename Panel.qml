@@ -2,6 +2,7 @@ import QtQuick
 import qs.Ui
 import qs.Commons
 import Quickshell.Services.Mpris
+import "ServiceRegistry.js" as ServiceRegistry
 
 Panel {
   id: root
@@ -18,7 +19,20 @@ Panel {
     return false;
   }
 
-  readonly property var mediaService: bar?.shell?.firstPartyServiceFor("pbd.bettermedia")
+  // See BarWidget.qml for why this bypasses `bar.shell.firstPartyServiceFor`.
+  property int serviceRefreshTick: 0
+  readonly property var mediaService: {
+    serviceRefreshTick;
+    return ServiceRegistry.get();
+  }
+
+  Timer {
+    interval: 50
+    running: !root.mediaService
+    repeat: true
+    onTriggered: root.serviceRefreshTick++
+  }
+
   readonly property var activePlayer: mediaService ? mediaService.activePlayer : null
   readonly property var sourcePlayers: mediaService ? mediaService.sourcePlayers : []
 
