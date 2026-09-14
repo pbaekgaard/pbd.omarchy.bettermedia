@@ -126,10 +126,10 @@ BarWidget {
         if (root.mediaService)
           root.mediaService.runAction("next", false);
       } else if (mouse.button === Qt.RightButton) {
-        root.toggle();
-      } else {
         if (root.mediaService)
           root.mediaService.runAction("playPause", false);
+      } else {
+        root.toggle();
       }
     }
     onWheel: function (wheel) {
