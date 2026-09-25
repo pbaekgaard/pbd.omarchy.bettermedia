@@ -121,6 +121,22 @@ BarWidget {
 
         property bool needsScroll: implicitWidth > scrollClip.width
 
+        // Snap back to the clip's left edge whenever scrolling stops (short
+        // text that no longer needs it, the popup opening, or switching to
+        // a vertical bar) — otherwise "NumberAnimation on x" just freezes at
+        // whatever x it was mid-scroll when `running` flips false, leaving
+        // short titles rendered stuck off to one side (e.g. only the very
+        // start of the text peeking in from the right edge) instead of
+        // restarting cleanly at x=0.
+        onNeedsScrollChanged: if (!needsScroll) x = 0
+        // A brand new title (track change) should always start its scroll
+        // from the right edge, not continue from wherever the previous
+        // title's loop happened to be — otherwise a short interruption
+        // (e.g. one track's title briefly not needing to scroll) can leave
+        // the *next* long title starting mid-way through the clip instead
+        // of sliding in from off-screen.
+        onTextChanged: if (needsScroll) x = scrollClip.width
+
         NumberAnimation on x {
           id: scrollAnim
           running: labelText.needsScroll && !root.opened && !root.bar.vertical
