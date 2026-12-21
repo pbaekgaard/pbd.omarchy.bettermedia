@@ -375,9 +375,15 @@ Item {
   function showOsd(actionLabel, iconName, player) {
     if (!shell)
       return;
+    var target = player || activePlayer;
+    var isTrackAction = ["media-play", "media-pause", "media-next", "media-previous"].indexOf(iconName) !== -1;
+    var hasTrack = isTrackAction && target && (target.trackTitle || target.trackArtist);
     shell.summon("omarchy.osd", JSON.stringify({
           "icon": iconName || "media",
-          "message": osdMessage(player || activePlayer, actionLabel)
+          "message": osdMessage(target, actionLabel),
+          "art": target && target.trackArtUrl ? target.trackArtUrl : "",
+          "artist": hasTrack ? (target.trackArtist || "") : "",
+          "title": hasTrack ? (target.trackTitle || "") : ""
         }));
   }
 

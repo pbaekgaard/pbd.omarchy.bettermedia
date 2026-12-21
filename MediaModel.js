@@ -131,7 +131,7 @@ function labelFor(player) {
 function osdMessage(player, fallback) {
   if (!player) return fallback;
   var label = labelFor(player);
-  if (label && player.trackArtist) return label + " - " + player.trackArtist;
+  if (label && player.trackArtist) return player.trackArtist + " - " + label;
   return label || fallback;
 }
 
